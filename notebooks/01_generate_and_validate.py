@@ -1,5 +1,7 @@
 """
-uterine-ai | Task 1: Synthetic clinical dataset V1
+uterine-ai | Task 1: Synthetic clinical dataset V1.1
+V1.1 changes: (1) menopause-aware thickness threshold in risk engine and generator,
+(2) one weak extra factor: nulliparity (+1). Other noise features left untouched.
 Generates 50,000 patients, then validates: class balance, missing values,
 distributions, correlations, and a stratified train/val/test split.
 
@@ -93,16 +95,20 @@ def generate(n: int = N) -> tuple[pd.DataFrame, pd.DataFrame]:
             + 0.60 * hormone_therapy + 0.30 * family_history + 0.20 * diabetes)
     thick_flag = rng.binomial(1, expit(z_th)).astype(bool)
     base = np.where(meno == 1,
-                    rng.normal(4.2, 1.4, n),    # post-menopausal: thin
+                    rng.normal(3.6, 0.9, n),    # post-menopausal: thin (atrophic)
                     rng.normal(7.5, 2.5, n))    # pre-menopausal: cycle dependent
-    base = base + 0.04 * np.maximum(bmi - 25, 0) + 1.0 * hormone_therapy
-    thickened = 12.0 + rng.gamma(2.0, 2.6, n)
+    base = base + 0.04 * np.maximum(bmi - 25, 0) + 0.8 * hormone_therapy
+    thickened = np.where(meno == 1,
+                         5.5 + rng.gamma(2.0, 2.0, n),    # post-meno abnormal: >5 mm
+                         12.0 + rng.gamma(2.0, 2.6, n))   # pre-meno abnormal: >12 mm
     endo = np.clip(np.where(thick_flag, thickened, base), 2.0, 30.0).round(1)
 
     # ---------------- Hidden risk engine (exactly as specified) ----------------
     risk = (3 * (age > 50) + 2 * (bmi > 30) + 2 * diabetes + 1 * hypertension
             + 4 * abnormal_bleeding + 2 * family_history + 3 * (ca125 > 35)
-            + 3 * (endo > 12) + 2 * meno)
+            + 3 * np.where(meno == 1, endo > 5, endo > 12)   # menopause-aware (V1.1)
+            + 1 * (pregnancy_count == 0)                     # weak factor: nulliparity (V1.1)
+            + 2 * meno)
     prob = 1.0 / (1.0 + np.exp(-(risk - 10)))
     tumor = rng.binomial(1, prob)
 
@@ -144,6 +150,11 @@ def validate(df: pd.DataFrame, audit: pd.DataFrame) -> dict:
                           "hormone_therapy", "smoking", "menopausal_status"]}
     rep["ca125_elevated_rate"] = round(float((df.ca125 > 35).mean()), 3)
     rep["thickness_groups"] = pd.cut(df.endometrial_thickness, [0, 4.95, 12, 100], labels=["<5", "5-12", ">12"]).value_counts(normalize=True).round(3).astype(float).rename(str).to_dict()
+    th_bins = pd.cut(df.endometrial_thickness, [0, 5, 12, 30])
+    rep["tumor_rate_by_thickness_bin"] = df.groupby(th_bins, observed=True).tumor.mean().round(3).astype(float).rename(str).to_dict()
+    rep["tumor_rate_by_meno_x_thickness"] = {f"meno={m}|{k}": round(float(v), 3) for (m, k), v in
+        df.groupby(["menopausal_status", th_bins], observed=True).tumor.mean().items()}
+    rep["nulliparity_rate"] = round(float((df.pregnancy_count == 0).mean()), 3)
     sub = df[(df.age > 50) & (df.bmi > 30)]
     rep["diabetes_rate_age>50_bmi>30"] = round(float(sub.diabetes.mean()), 3)
     rep["hypertension_rate_age>55"] = round(float(df[df.age > 55].hypertension.mean()), 3)
@@ -151,6 +162,7 @@ def validate(df: pd.DataFrame, audit: pd.DataFrame) -> dict:
     feats = [c for c in df.columns if c not in ("patient_id", "image_id", "tumor")]
     rep["univariate_auc"] = {f: round(float(roc_auc_score(df.tumor, df[f])), 3) for f in feats}
     rep["oracle_auc_ceiling"] = round(float(roc_auc_score(df.tumor, audit.true_probability)), 4)
+    rep["oracle_in_target_band_0.94_0.97"] = bool(0.94 <= rep["oracle_auc_ceiling"] <= 0.97)
     rep["tumor_rate_by_risk_score"] = (audit.assign(t=df.tumor).groupby("risk_score").t
                                        .agg(["mean", "count"]).round(3).to_dict("index"))
     return rep
@@ -189,6 +201,13 @@ def make_plots(df: pd.DataFrame) -> None:
     df.groupby("family_history").tumor.mean().plot.bar(ax=ax[5], title="Tumor rate by family history")
     for a in ax: a.set_ylabel("P(tumor)"); a.tick_params(axis="x", rotation=0)
     plt.tight_layout(); plt.savefig(REP / "tumor_rate_by_feature.png", dpi=110); plt.close()
+    # Thickness stratified by menopausal status (V1.1 check)
+    th = pd.cut(df.endometrial_thickness, [0, 5, 12, 30])
+    piv = df.groupby([th, "menopausal_status"], observed=True).tumor.mean().unstack()
+    piv.columns = ["pre-menopausal", "post-menopausal"]
+    ax2 = piv.plot.bar(figsize=(8, 5), title="Tumor rate by thickness, stratified by menopausal status")
+    ax2.set_ylabel("P(tumor)"); ax2.set_xlabel("endometrial thickness (mm)"); plt.xticks(rotation=0)
+    plt.tight_layout(); plt.savefig(REP / "thickness_by_menopause.png", dpi=110); plt.close()
 
 
 def split(df: pd.DataFrame) -> dict:
@@ -208,8 +227,10 @@ if __name__ == "__main__":
     make_plots(df)
     rep["split"] = split(df)
     meta = {
-        "version": "V1", "seed": SEED, "n_patients": N, "columns": list(df.columns),
+        "version": "V1.1", "seed": SEED, "n_patients": N, "columns": list(df.columns),
         "target": "tumor", "id_columns": ["patient_id", "image_id"],
+        "changelog": "V1.1: menopause-aware thickness (>5mm post-meno, >12mm pre-meno); +1 risk for nulliparity; "
+                     "post-meno baseline thickness thinned (3.6+-0.9 mm). Smoking/activity/hormone/pregnancy otherwise noise.",
         "notes": "Synthetic data. Labels from a hidden additive risk engine -> sigmoid(risk-10) -> Bernoulli. "
                  "audit_hidden_risk.csv holds the true score/probability for audit only.",
         "validation": rep,
