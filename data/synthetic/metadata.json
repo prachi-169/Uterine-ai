@@ -1,0 +1,197 @@
+{
+  "version": "V1",
+  "seed": 42,
+  "n_patients": 50000,
+  "columns": [
+    "patient_id",
+    "image_id",
+    "age",
+    "bmi",
+    "diabetes",
+    "hypertension",
+    "abnormal_bleeding",
+    "family_history",
+    "ca125",
+    "endometrial_thickness",
+    "hormone_therapy",
+    "smoking",
+    "physical_activity",
+    "pregnancy_count",
+    "menopausal_status",
+    "tumor"
+  ],
+  "target": "tumor",
+  "id_columns": [
+    "patient_id",
+    "image_id"
+  ],
+  "notes": "Synthetic data. Labels from a hidden additive risk engine -> sigmoid(risk-10) -> Bernoulli. audit_hidden_risk.csv holds the true score/probability for audit only.",
+  "validation": {
+    "class_balance": {
+      "normal": 42755,
+      "tumor": 7245,
+      "tumor_rate": 0.1449
+    },
+    "missing_total": 0,
+    "duplicate_patient_ids": 0,
+    "range_violations": {
+      "age": 0,
+      "bmi": 0,
+      "ca125": 0,
+      "endometrial_thickness": 0,
+      "pregnancy_count": 0
+    },
+    "age_brackets": {
+      "(19, 40]": 0.25,
+      "(40, 50]": 0.197,
+      "(50, 65]": 0.354,
+      "(65, 85]": 0.199
+    },
+    "bmi_groups": {
+      "overweight": 0.401,
+      "obese": 0.3,
+      "normal": 0.3
+    },
+    "prevalence": {
+      "diabetes": 0.184,
+      "hypertension": 0.32,
+      "abnormal_bleeding": 0.127,
+      "family_history": 0.118,
+      "hormone_therapy": 0.075,
+      "smoking": 0.118,
+      "menopausal_status": 0.572
+    },
+    "ca125_elevated_rate": 0.081,
+    "thickness_groups": {
+      "5-12": 0.527,
+      "<5": 0.385,
+      ">12": 0.089
+    },
+    "diabetes_rate_age>50_bmi>30": 0.334,
+    "hypertension_rate_age>55": 0.492,
+    "univariate_auc": {
+      "age": 0.768,
+      "bmi": 0.635,
+      "diabetes": 0.648,
+      "hypertension": 0.652,
+      "abnormal_bleeding": 0.731,
+      "family_history": 0.552,
+      "ca125": 0.611,
+      "endometrial_thickness": 0.494,
+      "hormone_therapy": 0.528,
+      "smoking": 0.493,
+      "physical_activity": 0.47,
+      "pregnancy_count": 0.595,
+      "menopausal_status": 0.734
+    },
+    "oracle_auc_ceiling": 0.9631,
+    "tumor_rate_by_risk_score": {
+      "0": {
+        "mean": 0.0,
+        "count": 8864
+      },
+      "1": {
+        "mean": 0.001,
+        "count": 1272
+      },
+      "2": {
+        "mean": 0.0,
+        "count": 5200
+      },
+      "3": {
+        "mean": 0.002,
+        "count": 2272
+      },
+      "4": {
+        "mean": 0.001,
+        "count": 1723
+      },
+      "5": {
+        "mean": 0.006,
+        "count": 7483
+      },
+      "6": {
+        "mean": 0.023,
+        "count": 4424
+      },
+      "7": {
+        "mean": 0.046,
+        "count": 4299
+      },
+      "8": {
+        "mean": 0.112,
+        "count": 4145
+      },
+      "9": {
+        "mean": 0.273,
+        "count": 2757
+      },
+      "10": {
+        "mean": 0.495,
+        "count": 2626
+      },
+      "11": {
+        "mean": 0.727,
+        "count": 1344
+      },
+      "12": {
+        "mean": 0.886,
+        "count": 1349
+      },
+      "13": {
+        "mean": 0.964,
+        "count": 788
+      },
+      "14": {
+        "mean": 0.981,
+        "count": 565
+      },
+      "15": {
+        "mean": 0.998,
+        "count": 408
+      },
+      "16": {
+        "mean": 1.0,
+        "count": 162
+      },
+      "17": {
+        "mean": 1.0,
+        "count": 204
+      },
+      "18": {
+        "mean": 1.0,
+        "count": 51
+      },
+      "19": {
+        "mean": 1.0,
+        "count": 36
+      },
+      "20": {
+        "mean": 1.0,
+        "count": 21
+      },
+      "21": {
+        "mean": 1.0,
+        "count": 2
+      },
+      "22": {
+        "mean": 1.0,
+        "count": 5
+      }
+    },
+    "split": {
+      "train": {
+        "rows": 35000,
+        "tumor_rate": 0.1449
+      },
+      "val": {
+        "rows": 7500,
+        "tumor_rate": 0.1449
+      },
+      "test": {
+        "rows": 7500,
+        "tumor_rate": 0.1448
+      }
+    }
+  }
+}
