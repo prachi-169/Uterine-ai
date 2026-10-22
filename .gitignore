@@ -1,0 +1,18 @@
+# environments / caches
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# raw data and heavy files (keep code + manifests in git, not images)
+data/real/Uterus-Cancer/
+*.svs
+*.zip
+models/*.pt
+models/*.pth
+models/*.ckpt
+
+# regenerable splits
+data/synthetic/train.csv
+data/synthetic/val.csv
+data/synthetic/test.csv

@@ -1,0 +1,5 @@
+cluster_id,name,n_slides
+0,"Immune-Mixed, Stroma-Low, Tumor-Dense",134
+1,"Immune-Mixed, Stroma-Mid, Inflamed-Stroma",49
+2,"Immune-Mixed, Stroma-Mid, Homo-Density",37
+3,"Immune-Mixed, Stroma-Mid",239

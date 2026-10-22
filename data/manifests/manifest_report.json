@@ -1,0 +1,28 @@
+{
+  "patients_total": 426,
+  "patients_with_tiles": 39,
+  "patients_in_atlas": 421,
+  "patients_in_both": 34,
+  "tile_patients_missing_from_atlas": [
+    "TCGA-D1-A179",
+    "TCGA-EO-A3B1",
+    "TCGA-EY-A72D",
+    "TCGA-FI-A2EW",
+    "TCGA-FI-A2EX"
+  ],
+  "tile_class_mix": {
+    "both": 28,
+    "tumour_only": 8,
+    "non_tumour_only": 3
+  },
+  "grade_of_overlap_patients": {
+    "G3": 17,
+    "G2": 9,
+    "G1": 8
+  },
+  "atlas_slides": 459,
+  "atlas_slides_grade_missing": 13,
+  "atlas_slides_high_grade_remapped": 5,
+  "atlas_patients_with_conflicting_grade": 0,
+  "ready_for_fusion": 34
+}

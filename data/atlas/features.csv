@@ -1,0 +1,39 @@
+name,displayName,category,unit,min,max,p01,p05,p50,p95,p99
+apoptosis_mitosis_ratio_tumor,Apoptosis-mitosis ratio (tumor),morphology,ratio,0.81575,8.11691,0.952911,1.40264,3.31428,6.64544,7.79411
+apoptotic_index_tumor,Apoptotic index (tumor),morphology,apoptoses/mm²,0.988735,6.60715,1.17489,1.85734,3.33252,4.88707,6.17944
+deep_intratumoral_lymphocyte_fraction,Deep intratumoral lymphocyte fraction,spatial,fraction,0.00341068,0.955117,0.00881213,0.0516975,0.349788,0.844727,0.932607
+eosinophil_neutrophil_ratio_peritumoral,Eosinophil-neutrophil ratio (peritumoral),composition,ratio,2.21643e-8,2.70456,4.70996e-8,0.0186382,0.223144,1.40539,2.25868
+fibroblast_density_stroma,Stromal fibroblast density,density,cells/mm²,5.69276,8.94011,6.00496,6.52643,7.41989,8.27935,8.78924
+fibroblast_lymphocyte_proximity_stroma,Fibroblast-lymphocyte proximity (stroma),spatial,μm,2.04078,3.82269,2.09265,2.2769,2.6452,3.11377,3.55565
+immune_desert_fraction,Immune desert fraction,spatial,fraction,0,0.41159,0,0.00000484214,0.00745802,0.152171,0.338562
+interface_normalized_immune_pressure,Interface-normalized immune pressure,spatial,cells/mm,0.767277,6.33568,0.902306,1.56376,3.22656,4.7528,6.02528
+intratumoral_cancer_cell_density,Intratumoral cancer cell density,density,cells/mm²,5.15394,9.39097,5.94557,7.43659,8.46574,9.08457,9.30314
+intratumoral_eosinophil_density,Intratumoral eosinophil density,density,cells/mm²,0,5.24998,0,0.0257417,0.979259,3.98242,4.92552
+intratumoral_lymphocyte_density,Intratumoral lymphocyte density,density,cells/mm²,2.51571,10.0117,2.77839,3.73101,6.00443,8.34234,9.81013
+intratumoral_myeloid_lymphoid_tilt,Intratumoral myeloid-lymphoid tilt,spatial,ratio,0.000102961,1.11428,0.000271787,0.00142127,0.0249397,0.383645,0.923563
+intratumoral_neutrophil_density,Intratumoral neutrophil density,density,cells/mm²,0,6.87094,0.0859955,0.321583,2.14088,5.35887,6.51371
+invasion_depth_p75,Invasion depth (75th percentile),spatial,mm,-0.759939,123.7,0,8.63581,29.2794,76.3113,112.7
+largest_tumor_component_share,Largest tumor component share,spatial,fraction,0.0108781,0.99021,0.0144473,0.0303109,0.240376,0.87702,0.981123
+lymphocyte_density_heterogeneity_tumor,Lymphocyte density heterogeneity (tumor),heterogeneity,CV,0,9.45078,0,0,5.37083,8.47474,9.27197
+lymphocyte_infiltration_ratio_front,Lymphocyte infiltration ratio (front),spatial,ratio,0.0874245,2.16105,0.111444,0.193682,0.672112,1.4662,2.01991
+mitotic_index_tumor,Mitotic index (tumor),morphology,mitoses/mm²,0,2.42432,0,0.00970957,0.609836,1.95081,2.32898
+myeloid_infiltration_ratio_front,Myeloid infiltration ratio (front),spatial,ratio,0.0328485,1.75941,0.0503635,0.113152,0.393145,0.909607,1.44706
+peritumoral_fibroblast_enrichment,Peritumoral fibroblast enrichment,spatial,ratio,0.377833,1.27827,0.416294,0.509666,0.706494,0.954595,1.14643
+peritumoral_immune_richness,Peritumoral immune richness,spatial,score,0.0198068,0.875657,0.0302245,0.0589254,0.291406,0.746754,0.851313
+stroma_area_fraction,Stroma area fraction,composition,fraction,0.023314,0.917556,0.034894,0.100132,0.460549,0.802561,0.893459
+stromal_cellularity_heterogeneity,Stromal cellularity heterogeneity,heterogeneity,CV,6.45949,9.00854,6.60473,6.97409,7.66162,8.44883,8.84292
+stromal_inflammatory_tilt,Stromal inflammatory tilt,spatial,ratio,0.00203917,1.06237,0.0030439,0.00632162,0.0578414,0.455352,0.864018
+stromal_lymphocyte_density,Stromal lymphocyte density,density,cells/mm²,3.80949,7.91609,4.0512,4.69382,6.17299,7.35957,7.76273
+tumor_area_fraction,Tumor area fraction,composition,fraction,0.0381343,0.928032,0.0604414,0.146005,0.427216,0.807841,0.902878
+tumor_cell_density_heterogeneity,Tumor cell density heterogeneity,heterogeneity,CV,0,9.32024,0,6.99074,8.06079,8.96355,9.24216
+tumor_contact_fraction_stroma,Tumor-stroma contact fraction,spatial,fraction,0.00680743,0.801819,0.011803,0.0473442,0.338384,0.66071,0.773563
+tumor_fibroblast_coupling_front,Tumor-fibroblast coupling at front,spatial,score,2.78544,4.80614,2.86669,3.05191,3.53058,4.23311,4.62142
+tumor_front_fraction,Tumor front fraction,spatial,fraction,0.0427842,0.997444,0.0540293,0.110586,0.551124,0.950662,0.992796
+tumor_lymphocyte_nn_distance_front,Tumor-lymphocyte NN distance (front),spatial,μm,1.95965,5.71131,2.08829,3.0706,3.95989,4.84606,5.45702
+tumor_nuclear_area_median,Tumor nuclear area (median),morphology,μm²,16.5875,72.2375,19.175,24.375,37.5,56.875,66.125
+tumor_nuclear_eccentricity_median,Tumor nuclear eccentricity (median),morphology,ratio,0.522774,0.814628,0.537544,0.621036,0.721847,0.782924,0.80602
+tumor_nuclear_irregularity_iqr,Tumor nuclear irregularity (IQR),morphology,score,0.0459053,0.451767,0.0557399,0.0884337,0.172285,0.304166,0.390792
+tumor_nuclear_irregularity_median,Tumor nuclear irregularity (median),morphology,score,1.06346,1.32996,1.06875,1.08874,1.15293,1.24841,1.3038
+tumor_pleomorphism_index,Tumor pleomorphism index,morphology,CV,0.333333,1.18903,0.360764,0.447653,0.661417,0.923611,1.093
+tumor_region_solidity,Tumor region solidity,spatial,ratio,0.211949,0.840985,0.239647,0.308008,0.486816,0.728816,0.815381
+tumor_stroma_interface_density,Tumor-stroma interface density,spatial,mm/mm²,0.460951,89.5041,0.759879,2.86341,21.8542,60.8184,82.5612

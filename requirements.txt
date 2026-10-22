@@ -1,0 +1,14 @@
+# Python 3.11+ recommended. Install inside a virtual environment.
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+matplotlib>=3.8
+seaborn>=0.13
+pillow>=10.0
+xgboost>=2.0
+catboost>=1.2
+ipykernel>=6.29
+jupyter>=1.0
+# Deep learning (install later, CPU build is fine for debugging):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu

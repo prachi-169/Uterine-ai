@@ -1,0 +1,13 @@
+cluster_id,endpoint,hazardRatio,hrCiLower,hrCiUpper,coxPAdj,logRankPAdj,nCluster,nEventsCluster,medianSurvivalCluster,medianSurvivalRest,coxPhFlag,coxSignificantAdj
+0,os,1.45211,0.838605,2.51445,0.548959,0.541284,117,19,,,pass,false
+0,pfs,1.81852,1.18712,2.78575,0.0239656,0.0212085,117,35,,,pass,true
+0,dss,1.84106,0.964994,3.51245,0.192143,0.180367,117,15,,,pass,false
+0,dfs,1.46132,0.751464,2.84173,0.527206,0.521597,87,13,,,pass,false
+1,os,0.833321,0.394858,1.75867,0.751696,0.751375,45,8,,,pass,false
+1,pfs,0.750752,0.387499,1.45453,0.395558,0.393902,45,10,,,pass,false
+1,dss,,,,,0.980169,45,6,,,fail,false
+2,pfs,0.672581,0.272724,1.65869,0.395558,0.393902,29,5,,,pass,false
+3,os,0.921815,0.556712,1.52636,0.751696,0.751375,218,31,,,pass,false
+3,pfs,0.747566,0.493169,1.13319,0.34087,0.337995,218,40,,,pass,false
+3,dss,0.754624,0.40447,1.40791,0.564394,0.562047,218,18,,,pass,false
+3,dfs,1.0802,0.579157,2.01471,0.808332,0.808285,186,22,,,pass,false
