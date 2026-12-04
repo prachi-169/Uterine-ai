@@ -16,3 +16,5 @@ models/*.ckpt
 data/synthetic/train.csv
 data/synthetic/val.csv
 data/synthetic/test.csv
+
+models/
